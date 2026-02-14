@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CompromiseWatch</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+        <span class="logo-text">CompromiseWatch</span>
+      </div>
+      <div class="status-indicator" id="statusIndicator">
+        <span class="status-dot"></span>
+        <span class="status-text">Checking...</span>
+      </div>
+    </header>
+
+    <!-- Current Site Section -->
+    <section class="current-site" id="currentSite">
+      <div class="site-info">
+        <div class="site-icon" id="siteIcon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <div class="site-details">
+          <span class="site-domain" id="siteDomain">Loading...</span>
+          <span class="site-status" id="siteStatus">Analyzing site...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results" id="results">
+      <!-- Safe State -->
+      <div class="result-card safe-card" id="safeCard" style="display: none;">
+        <div class="result-icon safe-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <div class="result-content">
+          <h3 class="result-title">No Breaches Found</h3>
+          <p class="result-description">This domain has no known data breaches in our database.</p>
+        </div>
+      </div>
+
+      <!-- Breach State -->
+      <div class="result-card breach-card" id="breachCard" style="display: none;">
+        <div class="result-header">
+          <div class="result-icon breach-icon" id="breachIcon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+          <div class="result-content">
+            <h3 class="result-title" id="breachTitle">Breaches Detected</h3>
+            <p class="result-description" id="breachDescription">This site has known security incidents.</p>
+          </div>
+          <div class="severity-badge" id="severityBadge">HIGH</div>
+        </div>
+        
+        <!-- Stats -->
+        <div class="breach-stats" id="breachStats">
+          <div class="stat-item">
+            <span class="stat-value" id="breachCount">0</span>
+            <span class="stat-label">Breaches</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="affectedCount">0</span>
+            <span class="stat-label">Affected</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="latestBreach">-</span>
+            <span class="stat-label">Latest</span>
+          </div>
+        </div>
+
+        <!-- Breach List -->
+        <div class="breach-list" id="breachList">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Error State -->
+      <div class="result-card error-card" id="errorCard" style="display: none;">
+        <div class="result-icon error-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <div class="result-content">
+          <h3 class="result-title">Unable to Check</h3>
+          <p class="result-description" id="errorMessage">Could not verify this site.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <a href="http://localhost:3000" target="_blank" class="dashboard-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <line x1="3" y1="9" x2="21" y2="9"/>
+          <line x1="9" y1="21" x2="9" y2="9"/>
+        </svg>
+        Open Admin Dashboard
+      </a>
+      <span class="footer-text">Powered by Have I Been Pwned</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

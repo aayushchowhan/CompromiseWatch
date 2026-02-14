@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Extension Test Page</title>
+</head>
+<body>
+    <h1>CompromiseWatch Extension Test</h1>
+    <p>This page is for testing the CompromiseWatch extension.</p>
+    <p>If the extension is working properly:</p>
+    <ul>
+        <li>The extension icon should appear in the toolbar</li>
+        <li>Clicking the icon should show a popup</li>
+        <li>The popup should show "No known breaches" for this local page</li>
+    </ul>
+    
+    <script>
+        console.log('Test page loaded');
+        
+        // Test if content script is injected
+        if (window.chrome && chrome.runtime) {
+            console.log('Chrome extension API available');
+        } else {
+            console.log('Chrome extension API not available');
+        }
+    </script>
+</body>
+</html>
